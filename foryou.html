@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#050816;
+    height:100vh;
+    perspective:2000px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* =========================================
+   ANIMATED GRADIENT BACKGROUND
+========================================= */
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,0,128,0.25),transparent 30%),
+    radial-gradient(circle at 80% 30%,rgba(0,183,255,0.18),transparent 30%),
+    radial-gradient(circle at 50% 80%,rgba(255,0,85,0.25),transparent 30%),
+    #050816;
+    animation:bgMove 12s infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{
+        transform:scale(1);
+    }
+    100%{
+        transform:scale(1.1);
+    }
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.particles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* =========================================
+   MAIN 3D GLASS CARD
+========================================= */
+
+.card{
+    position:relative;
+    width:92%;
+    max-width:1200px;
+    min-height:720px;
+    border-radius:40px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+    overflow:hidden;
+    transform-style:preserve-3d;
+    box-shadow:
+    0 25px 60px rgba(0,0,0,0.7),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+
+/* Glow Border */
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:-2px;
+    border-radius:40px;
+    background:linear-gradient(
+        45deg,
+        #ff0055,
+        #00d9ff,
+        #ff4d88,
+        #ffffff,
+        #ff0055
+    );
+    z-index:-1;
+    filter:blur(25px);
+    opacity:0.7;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content{
+    position:relative;
+    z-index:10;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    height:100%;
+    transform-style:preserve-3d;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.title{
+    font-size:5rem;
+    font-weight:800;
+    color:white;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    transform:translateZ(120px);
+    text-shadow:
+    0 0 10px #ff0055,
+    0 0 30px #ff0055,
+    0 0 60px #ff0055;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:translateZ(120px) scale(1);
+    }
+    to{
+        transform:translateZ(120px) scale(1.05);
+    }
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:1.7rem;
+    color:#ffd6e7;
+    transform:translateZ(90px);
+}
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+.typing{
+    margin-top:30px;
+    font-size:1.4rem;
+    color:#ffffff;
+    border-right:4px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    height:45px;
+    transform:translateZ(100px);
+}
+
+/* =========================================
+   LOVE DESCRIPTION
+========================================= */
+
+.love-section{
+    margin-top:40px;
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:30px;
+    padding:40px;
+    transform:translateZ(80px);
+    box-shadow:
+    inset 0 0 15px rgba(255,255,255,0.08),
+    0 10px 40px rgba(0,0,0,0.4);
+}
+
+.love-section p{
+    font-size:1.1rem;
+    line-height:2;
+    color:#f1f1f1;
+}
+
+.highlight{
+    color:#ff7eb3;
+    font-weight:700;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.buttons{
+    margin-top:45px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+    transform:translateZ(120px);
+}
+
+.btn{
+    position:relative;
+    padding:18px 45px;
+    border:none;
+    border-radius:60px;
+    background:linear-gradient(45deg,#ff0055,#ff4d88);
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    overflow:hidden;
+    transition:0.5s;
+    box-shadow:0 10px 30px rgba(255,0,85,0.5);
+}
+
+.btn:hover{
+    transform:translateY(-8px) scale(1.08);
+    box-shadow:0 20px 50px rgba(255,0,85,0.8);
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.2);
+    top:0;
+    left:-100%;
+    transition:0.6s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation:rise linear forwards;
+    opacity:0.8;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg) scale(1.6);
+        opacity:0;
+    }
+}
+
+/* =========================================
+   LOVE LETTER POPUP
+========================================= */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:0.5s;
+    z-index:999;
+}
+
+.popup.active{
+    visibility:visible;
+    opacity:1;
+}
+
+.popup-card{
+    width:92%;
+    max-width:750px;
+    padding:50px;
+    border-radius:35px;
+    background:
+    linear-gradient(135deg,#1a0028,#42001f);
+    color:white;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.7);
+    transform-style:preserve-3d;
+    animation:popupAnim 0.8s ease;
+}
+
+@keyframes popupAnim{
+    from{
+        transform:scale(0.5) rotateY(180deg);
+        opacity:0;
+    }
+    to{
+        transform:scale(1) rotateY(0deg);
+        opacity:1;
+    }
+}
+
+.popup-card h2{
+    font-size:3rem;
+    color:#ff7eb3;
+    margin-bottom:25px;
+}
+
+.popup-card p{
+    line-height:2;
+    font-size:1.1rem;
+}
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music{
+    position:absolute;
+    top:25px;
+    right:25px;
+    z-index:1000;
+}
+
+.music button{
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(45deg,#ff0055,#00d9ff);
+    color:white;
+    font-size:1.3rem;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,217,255,0.5);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px){
+
+    .title{
+        font-size:3.5rem;
+    }
+
+    .subtitle{
+        font-size:1.3rem;
+    }
+
+    .typing{
+        font-size:1rem;
+    }
+
+    .love-section{
+        padding:30px;
+    }
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        min-height:auto;
+    }
+
+    .content{
+        padding:30px 20px;
+    }
+
+    .title{
+        font-size:2.3rem;
+        letter-spacing:2px;
+    }
+
+    .subtitle{
+        font-size:1rem;
+    }
+
+    .typing{
+        font-size:0.9rem;
+        white-space:normal;
+        border:none;
+        height:auto;
+    }
+
+    .love-section p{
+        font-size:0.95rem;
+        line-height:1.8;
+    }
+
+    .btn{
+        width:100%;
+        max-width:280px;
+    }
+
+    .popup-card{
+        padding:30px 20px;
+    }
+
+    .popup-card h2{
+        font-size:2rem;
+    }
+
+    .popup-card p{
+        font-size:0.95rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="particles"></div>
+
+<div class="hearts"></div>
+
+<div class="music">
+    <button onclick="toggleMusic()">🎵</button>
+</div>
+
+<div class="card" id="card">
+
+    <div class="content">
+
+        <h1 class="title">Happy Birthday</h1>
+
+        <div class="subtitle">
+            To My Beautiful princess ❤️
+        </div>
+
+        <div class="typing" id="typing"></div>
+
+        <div class="love-section">
+            <p>
+                Since the day you came into my life,
+                every moment became magical.
+                Your smile is my favorite view,
+                your voice is my favorite sound,
+                and your happiness is my biggest dream.
+                <br><br>
+
+                You are not just my girlfriend —
+                you are my <span class="highlight">heartbeat</span>,
+                my <span class="highlight">safe place</span>,
+                and my <span class="highlight">forever person</span>.
+                <br><br>
+
+                No matter where life takes us,
+                I promise to love you endlessly,
+                protect your heart,
+                and stay beside you forever.
+                <br><br>
+
+                ❤️ Happy Birthday My Love ❤️
+            </p>
+        </div>
+
+        <div class="buttons">
+
+            <button class="btn" onclick="showPopup()">
+                Open Love Letter 💌
+            </button>
+
+            <button class="btn" onclick="burstHearts()">
+                Shower Love ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     POPUP
+========================================= -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-card">
+
+        <h2>My Queen 👑</h2>
+
+        <p>
+            You are the most beautiful chapter of my life.
+            Every heartbeat of mine whispers your name.
+            <br><br>
+
+            I wish your smile always stays bright,
+            your dreams come true,
+            and our love grows stronger every day.
+            <br><br>
+
+            Thank you for making my world beautiful.
+            <br><br>
+
+            I Love You Forever ❤️
+        </p>
+
+        <br>
+
+        <button class="btn" onclick="closePopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     AUDIO
+========================================= -->
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d6d2c4e56.mp3?filename=romantic-love-11786.mp3">
+</audio>
+
+<script>
+
+/* =========================================
+   TYPEWRITER EFFECT
+========================================= */
+
+const text =
+"You are my today, tomorrow, and forever ❤️";
+
+let i = 0;
+
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,80);
+    }
+}
+
+typing();
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+for(let i=0;i<120;i++){
+
+    const particle = document.createElement('div');
+
+    particle.classList.add('particle');
+
+    let size = Math.random()*4 + 1;
+
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+
+    particle.style.left = Math.random()*100 + 'vw';
+
+    particle.style.animationDuration =
+    Math.random()*10 + 10 + 's';
+
+    particle.style.opacity = Math.random();
+
+    document.querySelector('.particles')
+    .appendChild(particle);
+}
+
+/* =========================================
+   HEARTS
+========================================= */
+
+function createHeart(){
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤';
+
+    heart.style.left = Math.random()*100 + 'vw';
+
+    heart.style.fontSize =
+    Math.random()*30 + 20 + 'px';
+
+    heart.style.animationDuration =
+    Math.random()*5 + 5 + 's';
+
+    document.querySelector('.hearts')
+    .appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,250);
+
+/* =========================================
+   POPUP
+========================================= */
+
+function showPopup(){
+
+    document.getElementById('popup')
+    .classList.add('active');
+}
+
+function closePopup(){
+
+    document.getElementById('popup')
+    .classList.remove('active');
+}
+
+/* =========================================
+   MUSIC
+========================================= */
+
+const music = document.getElementById('music');
+
+let playing = false;
+
+function toggleMusic(){
+
+    if(!playing){
+
+        music.play();
+
+        playing = true;
+    }
+    else{
+
+        music.pause();
+
+        playing = false;
+    }
+}
+
+/* =========================================
+   HEART BURST
+========================================= */
+
+function burstHearts(){
+
+    for(let i=0;i<100;i++){
+
+        const heart = document.createElement('div');
+
+        heart.innerHTML = '💖';
+
+        heart.style.position = 'absolute';
+
+        heart.style.left = Math.random()*100 + 'vw';
+
+        heart.style.top = '100vh';
+
+        heart.style.fontSize =
+        Math.random()*30 + 20 + 'px';
+
+        heart.style.transition = '4s linear';
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.style.transform =
+            `translateY(-120vh)
+            rotate(${Math.random()*720}deg)`;
+
+            heart.style.opacity = 0;
+
+        },100);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+
+/* =========================================
+   3D MOUSE EFFECT
+========================================= */
+
+const card = document.getElementById('card');
+
+document.addEventListener('mousemove',(e)=>{
+
+    let x = (window.innerWidth/2 - e.pageX)/30;
+
+    let y = (window.innerHeight/2 - e.pageY)/30;
+
+    card.style.transform =
+    `rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+
+</script>
+
+</body>
+</html>
